@@ -9,14 +9,16 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Gowun+Dodum&family=Nanum+Gothic:wght@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&family=Nanum+Gothic:wght@800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#eef2ee;--card:#fff;--ink:#18211b;--sub:#5d6a61;--line:#e4e9e4;--leaf:#1f7a43;--soft:#e6f2ea;--warn:#d4500f;--rain:#2066b8;--snow:#5a54c4;--sun:#f2a516;--cloud:#aab4bd}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
 .wrap{max-width:640px;margin:0 auto;padding:0 14px 28px}
 .card{background:var(--card);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 1px 2px rgb(0 0 0/.05)}
-h2{font-size:27px;line-height:1.2;margin:0 0 14px;color:var(--leaf)}
+h2{font-size:27px;line-height:1.2;margin:0 0 14px;color:var(--ac,var(--leaf))}
+.card{border-top:7px solid var(--ac,var(--leaf))}
+.s-wx{--ac:#1f6fb2}.s-tv{--ac:#1f6fb2}.s-pr{--ac:#1f7a43}.s-nw{--ac:#6a3fb0}.s-po{--ac:#c0570a}.s-wk{--ac:#0d7f88}
 /* 제목·숫자·버튼은 굵은 도현체, 본문은 고운돋움 */
 h2,h3,.now .t,.big .v,.dg,.day .dn,.day .tp,.wi b,.due,.kt,.crops button,.tv a,.btn,.more,.pol a,summary,.lbl,.htab tr:first-child td,.chg{font-family:"Do Hyeon","Apple SD Gothic Neo",sans-serif;font-weight:400!important;letter-spacing:0}
 .small{font-size:14px;color:var(--sub);line-height:1.5}
@@ -91,9 +93,9 @@ h2,h3,.now .t,.big .v,.dg,.day .dn,.day .tp,.wi b,.due,.kt,.crops button,.tv a,.
 .nv a{display:block;padding:13px 0;text-decoration:none;color:inherit}
 .nv .tt{color:#0b3fae;font-size:19px;line-height:1.4;font-family:"Nanum Gothic",sans-serif!important;font-weight:800!important}
 .nv .mt{font-size:14px;color:var(--sub);margin-top:3px}.nv .mt .nb{color:#03a94d;font-weight:700}
-.kt{display:inline-block;font-size:12px;font-weight:800;color:var(--leaf);border:1.5px solid var(--leaf);border-radius:6px;padding:0 6px;margin-right:6px;vertical-align:2px}
+.kt{display:inline-block;font-size:12px;font-weight:800;color:var(--ac);border:1.5px solid var(--ac);border-radius:6px;padding:0 6px;margin-right:6px;vertical-align:2px}
 .more{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;background:var(--soft);color:var(--ink);font-weight:800;text-decoration:none;margin-top:8px}
-.pg{font-family:"Black Han Sans",sans-serif;font-size:24px;color:#fff;background:var(--leaf);border-radius:12px;padding:6px 14px;margin:18px 0 6px;display:inline-block}
+.pg{font-family:"Nanum Gothic",sans-serif;font-weight:800;font-size:21px;color:var(--ac);border-bottom:3px solid var(--ac);padding:0 2px 4px;margin:20px 0 8px;display:inline-block}
 .pol{list-style:none;margin:0;padding:0}
 .pol li{background:var(--soft);border-radius:16px;padding:14px;margin:8px 0}
 .pol h3{margin:0 0 6px;font-size:21px;line-height:1.3}.pol p{margin:0 0 8px;font-size:16px}
@@ -102,7 +104,7 @@ h2,h3,.now .t,.big .v,.dg,.day .dn,.day .tp,.wi b,.due,.kt,.crops button,.tv a,.
 .pol a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;background:var(--card);border:2px solid var(--line);color:var(--ink);font-weight:800;text-decoration:none;margin-top:10px}
 .wk h3{margin:0 0 6px;font-size:22px}
 .wi{padding:12px 0;border-bottom:1px solid var(--line)}.wi:last-child{border:0}
-.wi b{display:inline-block;font-size:18px;color:#fff;background:var(--leaf);border-radius:8px;padding:1px 10px;margin-bottom:6px}
+.wi b{display:inline-block;font-size:18px;color:#fff;background:var(--ac);border-radius:8px;padding:1px 10px;margin-bottom:6px}
 .wi.ai{background:#fff6dc;border-radius:14px;padding:12px 14px;margin-top:10px;border:0}.wi.ai b{background:#c98a00}
 .wi ul{margin:0;padding-left:1.2em;font-size:17px}.wi li{margin:3px 0}
 details{background:var(--soft);border-radius:16px;padding:2px 16px;margin:0 0 10px}
@@ -128,31 +130,31 @@ summary{font-weight:800;font-size:18px;min-height:48px;display:flex;align-items:
 </div></header>
 
 <main class="wrap">
-<section class="card">
+<section class="card s-wx">
   <h2>이번 주 금천면 날씨</h2>
   <div class="days" id="days"><p class="small">날씨 불러오는 중…</p></div>
   <div id="detail"></div>
 </section>
 
-<section class="card">
+<section class="card s-tv">
   <h2>방송사 날씨 예보</h2>
   <p class="small" style="margin:0">누르면 각 방송사의 최신 날씨 영상이 나와요.</p>
   <div class="tv" id="tv"></div>
 </section>
 
-<section class="card">
+<section class="card s-pr">
   <h2>작물 시세 <span class="small" id="pdate"></span></h2>
   <div class="crops" id="crops" role="group" aria-label="작물 고르기"></div>
   <div id="price"></div>
   <p class="small" style="margin:12px 0 0">가격은 상품(上) 기준 1kg당 값이에요. 전국 도매시장 중도매인 판매가격(aT 농산물유통정보)이라 대아청과 경매 낙찰가와는 차이가 날 수 있어요. 월·금에 새로 정리해요.</p>
 </section>
 
-<section class="card"><h2>농업 관련 뉴스 기사</h2><ul class="nv" id="news"></ul>
+<section class="card s-nw"><h2>농업 관련 뉴스 기사</h2><ul class="nv" id="news"></ul>
 <a class="more" id="newsmore" href="#">네이버 뉴스에서 더 보기 →</a></section>
 
-<section class="card"><h2>정부·나주시 지원 대책</h2><p class="small" style="margin:0" id="polnote"></p><div id="policy"></div></section>
+<section class="card s-po"><h2>정부·나주시 지원 대책</h2><p class="small" style="margin:0" id="polnote"></p><div id="policy"></div></section>
 
-<section class="card">
+<section class="card s-wk">
   <h2>주간 브리핑</h2><div id="weekly"></div>
   <h2 style="margin-top:22px">지난 브리핑 모아보기</h2><div id="archive"></div>
 </section>
