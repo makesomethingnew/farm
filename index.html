@@ -4,32 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>금천면 농사 소식</title>
-<meta name="theme-color" content="#1f7a43">
+<meta name="theme-color" content="#2f6b4f">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&family=Nanum+Gothic:wght@800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#eef2ee;--card:#fff;--ink:#18211b;--sub:#5d6a61;--line:#e4e9e4;--leaf:#1f7a43;--soft:#e6f2ea;--warn:#d4500f;--rain:#2066b8;--snow:#5a54c4;--sun:#f2a516;--cloud:#aab4bd}
+:root{color-scheme:light;--bg:#eef2ee;--card:#fff;--ink:#18211b;--sub:#5d6a61;--line:#e4e9e4;--leaf:#2f6b4f;--soft:#e6f2ea;--warn:#d4500f;--rain:#2066b8;--snow:#5a54c4;--sun:#f2a516;--cloud:#aab4bd}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
 .wrap{max-width:640px;margin:0 auto;padding:0 14px 28px}
 .card{background:var(--card);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 1px 2px rgb(0 0 0/.05)}
 h2{font-size:27px;line-height:1.2;margin:0 0 14px;color:var(--ac,var(--leaf))}
-.card{border-top:7px solid var(--ac,var(--leaf))}
+.card{border-top:5px solid var(--ac,var(--leaf))}
 .view{display:none}.view.on{display:block}
 .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
-.mbtn{display:flex;flex-direction:column;justify-content:flex-start;gap:4px;min-height:132px;border-radius:20px;padding:16px;background:var(--ac);color:#fff;text-decoration:none;box-shadow:0 2px 6px rgb(0 0 0/.12)}
+.mbtn{display:flex;flex-direction:column;justify-content:flex-start;gap:4px;min-height:132px;border-radius:20px;padding:16px;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:0 1px 3px rgb(0 0 0/.08);border-bottom:5px solid var(--ac)}
 .mbtn svg,.mbtn .mi{width:40px;height:40px;flex:none}
-.mbtn .mi{display:flex;align-items:center;justify-content:center;border-radius:12px;background:rgb(255 255 255/.22);font-size:24px;font-weight:800}
-.mbtn svg{background:rgb(255 255 255/.9);border-radius:12px;padding:3px}
-.mt1{font-family:"Do Hyeon",sans-serif;font-size:clamp(22px,6.4vw,28px);line-height:1.15;margin-top:6px}
-.ms{font-size:15px;line-height:1.35;opacity:.95}
+.mbtn .mi{display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--tn);color:var(--ac);font-size:22px;font-weight:800}
+.mbtn svg{background:var(--tn);border-radius:12px;padding:3px}
+.mt1{font-family:"Do Hyeon",sans-serif;font-size:clamp(22px,6.4vw,28px);line-height:1.15;margin-top:8px;color:var(--ac)}
+.ms{font-size:15px;line-height:1.35;color:var(--sub)}
 .back{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 4px}
 .back a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-family:"Do Hyeon",sans-serif;font-size:20px}
-.s-wx{--ac:#1f6fb2}.s-tv{--ac:#7a5a1f}.s-pr{--ac:#1f7a43}.s-nw{--ac:#6a3fb0}.s-po{--ac:#c0570a}.s-wk{--ac:#0d7f88}
+.s-wx{--ac:#3f6f8f;--tn:#eaf1f6}.s-tv{--ac:#6b6257;--tn:#f0eeea}.s-pr{--ac:#2f6b4f;--tn:#e8f1ec}.s-nw{--ac:#5b5a8a;--tn:#eeedf6}.s-po{--ac:#a3643a;--tn:#f6ede5}.s-wk{--ac:#3e7a78;--tn:#e6f1f0}
 /* 제목·숫자·버튼은 굵은 도현체, 본문은 고운돋움 */
 h2,h3,.now .t,.big .v,.dg,.day .dn,.day .tp,.wi b,.due,.kt,.crops button,.tv a,.btn,.more,.pol a,summary,.lbl,.htab tr:first-child td,.chg{font-family:"Do Hyeon","Apple SD Gothic Neo",sans-serif;font-weight:400!important;letter-spacing:0}
 .small{font-size:14px;color:var(--sub);line-height:1.5}
@@ -37,7 +38,7 @@ h2,h3,.now .t,.big .v,.dg,.day .dn,.day .tp,.wi b,.due,.kt,.crops button,.tv a,.
 
 .hero{background:var(--leaf);color:#fff;padding:18px 0 22px;border-radius:0 0 28px 28px}
 .hero .wrap{padding-bottom:0}
-.when{font-size:16px;opacity:.9;margin:0 0 10px}
+.when{font-family:"NanumSquare",sans-serif;font-weight:800;font-size:19px;letter-spacing:-.01em;margin:0 0 12px}
 .top2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px}
 .now{background:rgb(255 255 255/.14);border-radius:20px;padding:12px;display:flex;flex-direction:column;justify-content:center;min-height:150px}
 .now .row{display:flex;align-items:center;gap:6px}
@@ -116,7 +117,7 @@ h2,h3,.now .t,.big .v,.dg,.day .dn,.day .tp,.wi b,.due,.kt,.crops button,.tv a,.
 .wk h3{margin:0 0 6px;font-size:22px}
 .wi{padding:12px 0;border-bottom:1px solid var(--line)}.wi:last-child{border:0}
 .wi b{display:inline-block;font-size:18px;color:#fff;background:var(--ac);border-radius:8px;padding:1px 10px;margin-bottom:6px}
-.wi.ai{background:#fff6dc;border-radius:14px;padding:12px 14px;margin-top:10px;border:0}.wi.ai b{background:#c98a00}
+.wi.ai{background:#f7f1e3;border-radius:14px;padding:12px 14px;margin-top:10px;border:0}.wi.ai b{background:#9a7a3a}
 .wi ul{margin:0;padding-left:1.2em;font-size:17px}.wi li{margin:3px 0}
 details{background:var(--soft);border-radius:16px;padding:2px 16px;margin:0 0 10px}
 summary{font-weight:800;font-size:18px;min-height:48px;display:flex;align-items:center;cursor:pointer}
