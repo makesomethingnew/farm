@@ -13,12 +13,23 @@
 <style>
 :root{color-scheme:light;--bg:#eef2ee;--card:#fff;--ink:#18211b;--sub:#5d6a61;--line:#e4e9e4;--leaf:#1f7a43;--soft:#e6f2ea;--warn:#d4500f;--rain:#2066b8;--snow:#5a54c4;--sun:#f2a516;--cloud:#aab4bd}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
 .wrap{max-width:640px;margin:0 auto;padding:0 14px 28px}
 .card{background:var(--card);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 1px 2px rgb(0 0 0/.05)}
 h2{font-size:27px;line-height:1.2;margin:0 0 14px;color:var(--ac,var(--leaf))}
 .card{border-top:7px solid var(--ac,var(--leaf))}
-.s-wx{--ac:#1f6fb2}.s-tv{--ac:#1f6fb2}.s-pr{--ac:#1f7a43}.s-nw{--ac:#6a3fb0}.s-po{--ac:#c0570a}.s-wk{--ac:#0d7f88}
+.view{display:none}.view.on{display:block}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.mbtn{display:flex;flex-direction:column;justify-content:flex-start;gap:4px;min-height:132px;border-radius:20px;padding:16px;background:var(--ac);color:#fff;text-decoration:none;box-shadow:0 2px 6px rgb(0 0 0/.12)}
+.mbtn svg,.mbtn .mi{width:40px;height:40px;flex:none}
+.mbtn .mi{display:flex;align-items:center;justify-content:center;border-radius:12px;background:rgb(255 255 255/.22);font-size:24px;font-weight:800}
+.mbtn svg{background:rgb(255 255 255/.9);border-radius:12px;padding:3px}
+.mt1{font-family:"Do Hyeon",sans-serif;font-size:clamp(22px,6.4vw,28px);line-height:1.15;margin-top:6px}
+.ms{font-size:15px;line-height:1.35;opacity:.95}
+.back{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 4px}
+.back a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-family:"Do Hyeon",sans-serif;font-size:20px}
+.s-wx{--ac:#1f6fb2}.s-tv{--ac:#7a5a1f}.s-pr{--ac:#1f7a43}.s-nw{--ac:#6a3fb0}.s-po{--ac:#c0570a}.s-wk{--ac:#0d7f88}
 /* 제목·숫자·버튼은 굵은 도현체, 본문은 고운돋움 */
 h2,h3,.now .t,.big .v,.dg,.day .dn,.day .tp,.wi b,.due,.kt,.crops button,.tv a,.btn,.more,.pol a,summary,.lbl,.htab tr:first-child td,.chg{font-family:"Do Hyeon","Apple SD Gothic Neo",sans-serif;font-weight:400!important;letter-spacing:0}
 .small{font-size:14px;color:var(--sub);line-height:1.5}
@@ -130,31 +141,40 @@ summary{font-weight:800;font-size:18px;min-height:48px;display:flex;align-items:
 </div></header>
 
 <main class="wrap">
-<section class="card s-wx">
+<nav class="back" id="back" hidden><a href="#" id="backa">← 처음 화면</a></nav>
+<div class="menu" id="menu">
+  <a class="mbtn s-wx" href="#weather"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-part"/></svg><span class="mt1">이번 주 날씨</span><span class="ms" id="m-weather">시간별 기온·비·바람</span></a>
+  <a class="mbtn s-pr" href="#price-v"><span class="mi">₩</span><span class="mt1">작물 시세</span><span class="ms" id="m-price">무·배추 1kg당 값</span></a>
+  <a class="mbtn s-nw" href="#news-v"><span class="mi">≡</span><span class="mt1">농업 뉴스</span><span class="ms" id="m-news">날씨·가격·출하 소식</span></a>
+  <a class="mbtn s-po" href="#policy-v"><span class="mi">✓</span><span class="mt1">지원 대책</span><span class="ms" id="m-policy">보험·지원 신청</span></a>
+  <a class="mbtn s-wk" href="#brief-v"><span class="mi">✎</span><span class="mt1">주간 브리핑</span><span class="ms" id="m-brief">월·금 정리</span></a>
+  <a class="mbtn s-tv" href="#tv-v"><span class="mi">▶</span><span class="mt1">방송 날씨</span><span class="ms">KBS·MBC·SBS 등</span></a>
+</div>
+<section class="card s-wx view" id="weather">
   <h2>이번 주 금천면 날씨</h2>
   <div class="days" id="days"><p class="small">날씨 불러오는 중…</p></div>
   <div id="detail"></div>
 </section>
 
-<section class="card s-tv">
+<section class="card s-tv view" id="tv-v">
   <h2>방송사 날씨 예보</h2>
   <p class="small" style="margin:0">누르면 각 방송사의 최신 날씨 영상이 나와요.</p>
   <div class="tv" id="tv"></div>
 </section>
 
-<section class="card s-pr">
+<section class="card s-pr view" id="price-v">
   <h2>작물 시세 <span class="small" id="pdate"></span></h2>
   <div class="crops" id="crops" role="group" aria-label="작물 고르기"></div>
   <div id="price"></div>
   <p class="small" style="margin:12px 0 0">가격은 상품(上) 기준 1kg당 값이에요. 전국 도매시장 중도매인 판매가격(aT 농산물유통정보)이라 대아청과 경매 낙찰가와는 차이가 날 수 있어요. 월·금에 새로 정리해요.</p>
 </section>
 
-<section class="card s-nw"><h2>농업 관련 뉴스 기사</h2><ul class="nv" id="news"></ul>
+<section class="card s-nw view" id="news-v"><h2>농업 관련 뉴스 기사</h2><ul class="nv" id="news"></ul>
 <a class="more" id="newsmore" href="#">네이버 뉴스에서 더 보기 →</a></section>
 
-<section class="card s-po"><h2>정부·나주시 지원 대책</h2><p class="small" style="margin:0" id="polnote"></p><div id="policy"></div></section>
+<section class="card s-po view" id="policy-v"><h2>정부·나주시 지원 대책</h2><p class="small" style="margin:0" id="polnote"></p><div id="policy"></div></section>
 
-<section class="card s-wk">
+<section class="card s-wk view" id="brief-v">
   <h2>주간 브리핑</h2><div id="weekly"></div>
   <h2 style="margin-top:22px">지난 브리핑 모아보기</h2><div id="archive"></div>
 </section>
@@ -229,11 +249,19 @@ async function loadWeather(){
     if(!r.ok)throw new Error(r.status);
     W=await r.json();if(!W.daily)throw new Error('no data');
     drawWeather();
+    try{const t=dayData(1);$('m-weather').textContent=`내일 ${t.lo}°/${t.hi}° · 비 ${Math.max(t.am?.p||0,t.pm?.p||0)}%`}catch(e){}
   }catch(e){
     $('now').innerHTML='<div class="d">날씨를 불러오지 못했어요.<br>인터넷 연결을 확인해 주세요.</div>';
     $('days').innerHTML='<p class="small">날씨를 불러오지 못했어요. 아래 버튼으로 확인해 주세요.</p><a class="btn" href="https://search.daum.net/search?w=tot&q=%EB%82%98%EC%A3%BC%EC%8B%9C+%EA%B8%88%EC%B2%9C%EB%A9%B4+%EB%82%A0%EC%94%A8">금천면 날씨 보기</a>';
   }
 }
+const VIEWS=['weather','tv-v','price-v','news-v','policy-v','brief-v'];
+function route(){const v=location.hash.slice(1),ok=VIEWS.includes(v);
+  $('menu').hidden=ok;$('back').hidden=!ok;
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));
+  window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);route();
+$('backa').addEventListener('click',e=>{e.preventDefault();if(history.length>1&&location.hash)history.back();else location.hash=''});
 loadWeather();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadWeather()});
 
@@ -254,6 +282,10 @@ async function loadData(){
   const drawCrops=()=>{$('crops').innerHTML=D.crops.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cur}">${esc(c.name)}</button>`).join('');$('price').innerHTML=D.crops[cur].kinds.map(kindHTML).join('')};
   $('crops').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;try{localStorage.setItem('crop',cur)}catch(x){}drawCrops()});
   drawCrops();
+  try{const k=D.crops[0].kinds[0],n=k.now/k.unit,w=k.trend[3][1]/k.unit,pc=Math.round((n-w)/w*100);$('m-price').textContent=`${D.crops[0].name} ${won(n)}원/kg ${pc>0?'▲':pc<0?'▼':''}${pc?Math.abs(pc)+'%':''}`}catch(e){}
+  $('m-news').textContent=`새 기사 ${D.news.length}건`;
+  $('m-policy').textContent=`${D.policy.length}건 안내`;
+  if(D.weekly)$('m-brief').textContent=D.weekly.title.replace(' 동향 정리','');
   $('news').innerHTML=D.news.map(n=>`<li><a href="${esc(n.u)}"><div class="tt">${n.k?`<span class="kt">${esc(n.k)}</span>`:''}${esc(n.t)}</div><div class="mt">${esc(n.p)} · ${esc(n.a)} · <span class="nb">네이버뉴스</span></div></a></li>`).join('');
   $('newsmore').href=D.newsMore;
   $('polnote').textContent=D.policyNote||'';
