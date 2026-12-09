@@ -22,7 +22,7 @@
    "https://search.daum.net/search?w=vclip&q=SBS+%EB%82%A0%EC%94%A8&sort=recency"
   ],
   [
-   "광주·전남 지역 방송 날씨",
+   "광주·전남 날씨",
    "https://search.daum.net/search?w=vclip&q=%EA%B4%91%EC%A3%BC+%EC%A0%84%EB%82%A8+%EB%82%A0%EC%94%A8&sort=recency"
   ]
  ],
@@ -69,8 +69,7 @@
         null,
         13900
        ]
-      ],
-      "note": "aT 농산물유통정보가 가격을 조사하는 5개 도시 도매시장이에요. 빈칸(-)은 그날 거래 자료가 없는 곳이에요."
+      ]
      },
      "trend": [
       [

@@ -9,16 +9,16 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Gowun+Dodum&family=Nanum+Gothic:wght@800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#eef2ee;--card:#fff;--ink:#18211b;--sub:#5d6a61;--line:#e4e9e4;--leaf:#1f7a43;--soft:#e6f2ea;--warn:#d4500f;--rain:#2066b8;--snow:#5a54c4;--sun:#f2a516;--cloud:#aab4bd}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
 .wrap{max-width:640px;margin:0 auto;padding:0 14px 28px}
 .card{background:var(--card);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 1px 2px rgb(0 0 0/.05)}
 h2{font-size:27px;line-height:1.2;margin:0 0 14px;color:var(--leaf)}
 /* 제목·숫자·버튼은 굵은 도현체, 본문은 고운돋움 */
-h2,h3,.now .t,.big .v,.dg,.day .dn,.day .tp,.wi b,.due,.kt,.crops button,.tv a,.btn,.more,.pol a,.nv .tt,summary,.lbl,.htab tr:first-child td,.chg{font-family:"Do Hyeon","Apple SD Gothic Neo",sans-serif;font-weight:400!important;letter-spacing:0}
+h2,h3,.now .t,.big .v,.dg,.day .dn,.day .tp,.wi b,.due,.kt,.crops button,.tv a,.btn,.more,.pol a,summary,.lbl,.htab tr:first-child td,.chg{font-family:"Do Hyeon","Apple SD Gothic Neo",sans-serif;font-weight:400!important;letter-spacing:0}
 .small{font-size:14px;color:var(--sub);line-height:1.5}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -35,13 +35,13 @@ h2,h3,.now .t,.big .v,.dg,.day .dn,.day .tp,.wi b,.due,.kt,.crops button,.tv a,.
 .dg small{font-size:14px;color:#5d6a61}.dg .ar{font-size:28px;line-height:1}
 
 .days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.day{font:inherit;color:inherit;background:var(--soft);border-radius:16px;padding:10px 4px 12px;text-align:center;border:2px solid transparent;cursor:pointer;width:100%}
+.day{font:inherit;color:inherit;background:var(--soft);border-radius:16px;padding:10px 4px 12px;text-align:center;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;border:2px solid transparent;cursor:pointer;width:100%}
 .day[aria-expanded=true]{border-color:var(--leaf);background:var(--card)}
 .day.risk{border-color:var(--warn)}
 .day:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 .day .dn{font-size:21px}.day .dn.sun{color:#d33}
 .day .dt{font-size:13px;color:var(--sub)}
-.ap{display:flex;justify-content:center;gap:2px;margin:4px 0 0}
+.ap{display:flex;justify-content:center;gap:2px;margin:4px 0 0;width:100%}
 .ap div{width:50%;max-width:44px}.ap svg{width:100%;aspect-ratio:1;display:block}
 .ap small{display:block;font-size:11px;color:var(--sub);line-height:1}
 .ap b{display:block;font-size:13px;color:var(--rain);font-weight:700}
@@ -60,7 +60,7 @@ h2,h3,.now .t,.big .v,.dg,.day .dn,.day .tp,.wi b,.due,.kt,.crops button,.tv a,.
 .htab .pr{color:var(--rain);font-weight:700}
 .btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;border-radius:14px;background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:800;font-size:17px;text-decoration:none;margin:10px 0 0;padding:6px 12px}
 .tv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
-.tv a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--soft);color:var(--ink);font-weight:800;font-size:17px;text-decoration:none;text-align:center;padding:4px 8px}
+.tv a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--soft);color:var(--ink);font-weight:800;font-size:clamp(16px,4.6vw,19px);white-space:nowrap;text-decoration:none;text-align:center;padding:4px 8px}
 .tv a:last-child:nth-child(odd){grid-column:1/-1}
 
 .crops{display:flex;gap:8px;overflow-x:auto;padding:0 4px 4px;margin:0 -4px 16px;scrollbar-width:none}
@@ -75,10 +75,12 @@ h2,h3,.now .t,.big .v,.dg,.day .dn,.day .tp,.wi b,.due,.kt,.crops button,.tv a,.
 .sub2{font-size:16px;color:var(--sub);margin:2px 0 10px}
 .lbl{font-size:19px;margin:18px 0 6px}
 .reg{width:100%;border-collapse:collapse;font-size:17px}
-.reg th{font-size:14px;color:var(--sub);text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}
+.reg th{font-size:14px;color:var(--sub);text-align:right;padding:4px 6px;border-bottom:2px solid var(--line);font-weight:400}
 .reg th:first-child,.reg td:first-child{text-align:left}
-.reg td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-.reg tr.near td{background:var(--soft);font-weight:800}
+.reg td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-family:"Do Hyeon",sans-serif;font-size:21px;color:var(--ink)}
+.reg td:first-child{font-family:"Gowun Dodum",sans-serif;font-size:17px;color:var(--sub)}
+.reg td .nr{display:block;font-size:12px;color:var(--leaf)}
+.reg tr.near td{background:var(--soft)}.reg tr.near td:first-child{color:var(--ink)}
 .bar{display:grid;grid-template-columns:4.2em 1fr 4.4em;gap:8px;align-items:center;font-size:16px;margin:8px 0}
 .bar .tr{height:14px;background:var(--soft);border-radius:7px;overflow:hidden}
 .bar .fl{height:100%;background:var(--leaf);border-radius:7px}.bar.now .fl{background:var(--warn)}
@@ -87,11 +89,11 @@ h2,h3,.now .t,.big .v,.dg,.day .dn,.day .tp,.wi b,.due,.kt,.crops button,.tv a,.
 .nv{list-style:none;margin:0;padding:0}
 .nv li{border-bottom:1px solid var(--line)}.nv li:last-child{border:0}
 .nv a{display:block;padding:13px 0;text-decoration:none;color:inherit}
-.nv .tt{color:#0b3fae;font-size:20px;line-height:1.35}
+.nv .tt{color:#0b3fae;font-size:19px;line-height:1.4;font-family:"Nanum Gothic",sans-serif!important;font-weight:800!important}
 .nv .mt{font-size:14px;color:var(--sub);margin-top:3px}.nv .mt .nb{color:#03a94d;font-weight:700}
 .kt{display:inline-block;font-size:12px;font-weight:800;color:var(--leaf);border:1.5px solid var(--leaf);border-radius:6px;padding:0 6px;margin-right:6px;vertical-align:2px}
 .more{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;background:var(--soft);color:var(--ink);font-weight:800;text-decoration:none;margin-top:8px}
-.pg{font-size:15px;font-weight:800;color:var(--leaf);margin:14px 0 2px}
+.pg{font-family:"Black Han Sans",sans-serif;font-size:24px;color:#fff;background:var(--leaf);border-radius:12px;padding:6px 14px;margin:18px 0 6px;display:inline-block}
 .pol{list-style:none;margin:0;padding:0}
 .pol li{background:var(--soft);border-radius:16px;padding:14px;margin:8px 0}
 .pol h3{margin:0 0 6px;font-size:21px;line-height:1.3}.pol p{margin:0 0 8px;font-size:16px}
@@ -242,7 +244,7 @@ async function loadData(){
   let cur=0;try{cur=+localStorage.getItem('crop')||0}catch(e){}
   if(!D.crops[cur])cur=0;
   const regHTML=k=>{const r=k.regions;if(!r)return'';const cl=v=>v==null?'-':won(v/k.unit)+'원';
-    return `<div class="lbl">도매시장별 1kg당 가격 <span class="small">(팔리는 시장 기준, 산지 아님)</span></div><table class="reg"><tr><th>시장</th>${r.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>${r.rows.map(x=>`<tr class="${x[0]===r.near?'near':''}"><td>${esc(x[0])}${x[0]===r.near?' (가장 가까운 시장)':''}</td>${x.slice(1).map(v=>`<td>${cl(v)}</td>`).join('')}</tr>`).join('')}</table>${r.note?`<p class="small" style="margin:6px 0 0">${esc(r.note)}</p>`:''}`};
+    return `<div class="lbl">도매시장별 1kg당 가격 <span class="small">(팔리는 시장 기준, 산지 아님)</span></div><table class="reg"><tr><th>시장</th>${r.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>${r.rows.map(x=>`<tr class="${x[0]===r.near?'near':''}"><td>${esc(x[0])}${x[0]===r.near?'<span class="nr">가장 가까운 시장</span>':''}</td>${x.slice(1).map(v=>`<td>${cl(v)}</td>`).join('')}</tr>`).join('')}</table>`};
   const kindHTML=k=>{const now=k.now/k.unit,wk=k.trend[3][1]/k.unit,p=Math.round((now-wk)/wk*100);
     const cls=p>0?'up':p<0?'down':'same',arr=p>0?`1주 전보다 ▲ ${p}%`:p<0?`1주 전보다 ▼ ${-p}%`:'1주 전과 비슷';
     const max=Math.max(...k.trend.map(t=>t[1]));
